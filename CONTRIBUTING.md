@@ -30,7 +30,8 @@ We follow a strict, modern GitHub workflow across our repositories:
      ```
 
 3. **Code Quality & Testing**:
-   - Ensure your code passes all local builds and automated tests:
+   - Ensure your code passes all local builds and automated tests. The tests need the .NET 10 SDK or newer (one
+     runs `scripts/ExportApiDocs.cs` as a file-based app) and the .NET 8 and 9 runtimes:
      ```bash
      dotnet build Parquet.TypeProvider.sln
      dotnet test Parquet.TypeProvider.sln
