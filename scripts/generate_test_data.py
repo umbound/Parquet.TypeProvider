@@ -30,7 +30,7 @@ def main():
 
     table = pa.Table.from_pydict(data, schema=schema)
     primitive_path = os.path.join(output_dir, "pyarrow_primitives.parquet")
-    pq.write_table(table, primitive_path, compression="snappy")
+    pq.write_table(table, primitive_path, compression="snappy", data_page_version="1.0")
     print(f"Generated {primitive_path}")
 
     # 2. Nullable / Optional Data
@@ -74,7 +74,9 @@ def main():
 
     all_table = pa.Table.from_pydict(all_data, schema=all_schema)
     all_path = os.path.join(output_dir, "pyarrow_all_types.parquet")
-    pq.write_table(all_table, all_path, compression="snappy")
+    # Pin DataPageV1: PyArrow >= 27 defaults to DataPageV2 with RLE booleans, which
+    # triggers a DivideByZeroException in Parquet.Net 6.1.0 BitPackedEncoder.Decode8ValuesLE.
+    pq.write_table(all_table, all_path, compression="snappy", data_page_version="1.0")
     print(f"Generated {all_path}")
 
     # 4. Multi-RowGroup Dataset (5 row groups x 200 rows = 1,000 rows)
